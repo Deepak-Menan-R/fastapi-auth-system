@@ -1,0 +1,14 @@
+# Ignore virtual environment directories
+venv/
+env/
+# Ignore IDE-specific files
+.idea/
+.vscode/
+# Ignore log files
+*.log
+# Ignore database files
+*.db
+# Ignore __pycache__ directories
+__pycache__/
+# Ignore .env files
+.env
