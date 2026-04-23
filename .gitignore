@@ -12,3 +12,5 @@ env/
 __pycache__/
 # Ignore .env files
 .env
+# Ignore compiled Python files
+*.pyc
