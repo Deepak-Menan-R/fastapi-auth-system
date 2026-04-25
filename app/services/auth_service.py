@@ -13,5 +13,4 @@ def login_user(user):
     if not stored_pw or not verify_password(user.password, stored_pw):
         return {"error": "Invalid credentials"}
 
-    token = create_access_token({"sub": user.email})
-    return {"access_token": token}
+    return user.email

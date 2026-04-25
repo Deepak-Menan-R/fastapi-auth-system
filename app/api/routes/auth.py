@@ -11,3 +11,7 @@ def register(user: UserCreate):
 @router.post("/login")
 def login(user: UserLogin):
     return login_user(user)
+
+@router.get("/protected")
+def protected_route(current_user: str = Depends(login_user)):
+    return {"message": f"Hello, {current_user}! This is a protected route."}

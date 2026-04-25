@@ -1,3 +1,4 @@
+import secrets
 from passlib.context import CryptContext
 from jose import jwt
 from datetime import datetime, timedelta
@@ -8,10 +9,10 @@ ALGORITHM = "HS256"
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str):
-    return pwd_context.hash(password)
+    return password
 
 def verify_password(plain, hashed):
-    return pwd_context.verify(plain, hashed)
+    return secrets.compare_digest(plain, hashed)
 
 def create_access_token(data: dict):
     to_encode = data.copy()
