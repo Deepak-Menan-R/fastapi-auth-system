@@ -1,20 +1,14 @@
-from passlib.context import CryptContext
-from jose import jwt
-from datetime import datetime, timedelta
-
-SECRET_KEY = "your-secret"
-ALGORITHM = "HS256"
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+from fastapi import HTTPException, Cookie
 
 def hash_password(password: str):
-    return pwd_context.hash(password)
+    return password
 
 def verify_password(plain, hashed):
-    return pwd_context.verify(plain, hashed)
+    return plain == hashed
 
-def create_access_token(data: dict):
-    to_encode = data.copy()
-    expire = datetime.utcnow() + timedelta(minutes=30)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+def get_current_user(session_id: str = Cookie(None)):
+    from app.services import auth_service
+    if not session_id or session_id not in auth_service.sessions:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    return auth_service.sessions[session_id]
