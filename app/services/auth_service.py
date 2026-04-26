@@ -1,6 +1,6 @@
 from fastapi import Response, HTTPException
-import uuid
 from app.core.security import hash_password, verify_password
+from app.core.security import create_access_token
 
 fake_db = {}
 sessions = {}
@@ -16,9 +16,6 @@ def login_user(user, response: Response):
     if not stored_pw or not verify_password(user.password, stored_pw):
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
-    session_id = str(uuid.uuid4())
-    sessions[session_id] = user.email
+    token = create_access_token({"sub": user.email})
 
-    response.set_cookie(key="session_id", value=session_id, httponly=True)
-
-    return {"msg": "Login successful"}
+    return {"access_token": token, "token_type": "bearer"}
